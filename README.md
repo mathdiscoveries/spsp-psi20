@@ -8,7 +8,7 @@
 
 ## Summary
 
-This repository is a self-contained Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of **6 of 8 main claims** of the companion paper (75%; Theorems 1, 2 and 5 and Propositions 3, 4 and 6, all compared in full by the Palomar check; Propositions 7 and 8 are external sieve computations, by certificate only; Conjecture 9 is open and not counted; abstract claims: 6 of 7 compared in Lean, 86%, and 1 by certificate only; 100 verified declarations, `0 sorry`, `0 native_decide`, standard axioms `[propext, Quot.sound, Classical.choice]` only):
+This repository is a self-contained Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization (103 verified declarations, `0 sorry`, `0 native_decide`, standard axioms `[propext, Quot.sound, Classical.choice]` only). Main results: 6 of 8 in pure-kernel Lean 4 (75%, all 6 compared in Palomar: Theorems 1, 2, 5 and Propositions 3, 4, 6; 2 of 8 certificate-only, Propositions 7 and 8 external C-sieve searches; 0 written-only; Conjecture 9 open and not counted). Abstract claims: 6 of 7 in pure-kernel Lean 4 (86%), 1 by certificate only.
 
 | Theorem in `Challenge.lean` | Manuscript claim | Status |
 |---|---|---|
@@ -16,7 +16,8 @@ This repository is a self-contained Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) forma
 | `SpspPsi20Challenge.psi_20_le_n₁` | Standalone upper bound `ψ_20 ≤ 2481162833436289154832260656117034821` | Pure Lean 4 kernel |
 | `SpspPsi20Challenge.k2_fermat_and_sprp_criteria` | **Theorem 2:** `K2` Fermat Legendre criterion and Miller-Rabin 2-adic order/level criteria | Pure Lean 4 kernel |
 | `SpspPsi20Challenge.k2_strongLiar_share_and_base2_cap` | **Proposition 3:** Exact strong-liar fraction `(1 + 2·4^(-e))/6`, `p ≡ 3 (mod 4)` base-2 exclusion, and `≤ 3/16` cap | Pure Lean 4 kernel |
-| `SpspPsi20Challenge.sieve_admissible_and_wheel` | **Proposition 4:** Exact sieve admissible count `A(b)`, the modulus product `401,120,980,260`, and the product of the ten local counts, `10,135,125` (the paper's written Chinese remainder theorem argument identifies that product with the number of simultaneous admissible classes) | Pure Lean 4 kernel |
+| `SpspPsi20Challenge.sieve_admissible_and_wheel` | **Proposition 4 (local count & products):** Exact sieve admissible count `A(b)`, first-wheel modulus `401,120,980,260`, and product of the ten local counts `10,135,125` | Pure Lean 4 kernel |
+| `SpspPsi20Challenge.first_wheel_crt_card` | **Proposition 4 (CRT wheel cardinality):** Chinese remainder theorem bijection showing that the simultaneous admissible residue classes in `ZMod 401120980260` (`x ≡ 1 mod 4` and all ten odd-prime predicates for `3 ≤ b ≤ 31`) have exact cardinality `10,135,125` | Pure Lean 4 kernel |
 | `SpspPsi20Challenge.k2_jacobsthal_and_cells` | **Theorem 5:** Exact Jacobsthal sum `-(2/b)` and exact `b mod 8` cell identities `4 N_{-+}`, `4 N_{++}` | Pure Lean 4 kernel |
 | `SpspPsi20Challenge.k_gen_legendre_of_ratio` | **Proposition 6:** General `K_{a/b}` 2-adic Legendre obstruction | Pure Lean 4 kernel |
 | `SpspPsi20Challenge.nth_prime_20` | Grounding witness `Nat.nth Nat.Prime 20 = 73` | Pure Lean 4 kernel |

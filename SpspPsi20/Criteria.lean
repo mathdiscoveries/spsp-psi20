@@ -1581,17 +1581,18 @@ theorem k2_strongLiar_share_and_base2_cap {n p : ℕ} (hk2 : IsK2Number n p) (hp
    fun he2 => k2_strongLiar_share_e2 hk2 he2⟩
 
 /-- Exact first-wheel modulus (`4 * ∏_{3 ≤ b ≤ 31} b = 401120980260`) and product of the
-ten local counts (`∏_{3 ≤ b ≤ 31} A(b) = 10135125`); the paper's written Chinese remainder
-theorem argument identifies that product with the number of simultaneous admissible
-classes. -/
+ten local counts (`∏_{3 ≤ b ≤ 31} A(b) = 10135125`). See `first_wheel_crt_card` for the
+Chinese remainder theorem identification with simultaneous admissible classes in
+`ZMod 401120980260`. -/
 theorem first_wheel_exact :
     4 * ([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ).prod = 401120980260 ∧
     (([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ).map
       (fun b => if b % 4 = 3 then (b - 1) / 2 else (b - 3) / 2)).prod = 10135125 := by
   decide
 
-/-- Combined Proposition 4: general odd-prime admissible residue count `A(b)` together
-with the exact first-wheel modulus and the product of the ten local counts. -/
+/-- Combined Proposition 4 (local count and wheel products): general odd-prime admissible
+residue count `A(b)` together with the exact first-wheel modulus and the product of the
+ten local counts. See `first_wheel_crt_card` for the CRT wheel cardinality bijection. -/
 theorem sieve_admissible_and_wheel {b : ℕ} [Fact b.Prime] (hb_odd : Odd b) :
     (Finset.univ.filter
       (fun x : ZMod b => x ≠ 0 ∧ quadraticChar (ZMod b) (2 * x - 1) = 1)).card =
@@ -1600,6 +1601,192 @@ theorem sieve_admissible_and_wheel {b : ℕ} [Fact b.Prime] (hb_odd : Odd b) :
     (([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ).map
       (fun q => if q % 4 = 3 then (q - 1) / 2 else (q - 3) / 2)).prod = 10135125 :=
   ⟨sieve_admissible_card hb_odd, first_wheel_exact.1, first_wheel_exact.2⟩
+
+private theorem zmod_cast_cast_of_dvd {a b c : ℕ} (hab : a ∣ b) (hbc : b ∣ c) (x : ZMod c) :
+    (ZMod.cast (ZMod.cast x : ZMod b) : ZMod a) = (ZMod.cast x : ZMod a) := by
+  have h := RingHom.congr_fun (ZMod.castHom_comp hab hbc) x
+  simpa only [RingHom.comp_apply, ZMod.castHom_apply] using h
+
+private theorem coprime_list_prod_right {p : ℕ} {qs : List ℕ}
+    (h : ∀ q ∈ qs, p.Coprime q) : p.Coprime qs.prod := by
+  induction qs with
+  | nil => simp
+  | cons q rs ih =>
+    rw [List.prod_cons]
+    exact (h q (List.mem_cons_self ..)).mul_right
+      (ih (fun r hr => h r (List.mem_cons_of_mem q hr)))
+
+/-- Chinese remainder theorem cardinality bijection for simultaneous residue predicates
+modulo coprime positive moduli `m` and `n`. -/
+theorem zmod_crt_filter_card {m n : ℕ} [NeZero m] [NeZero n] (hcop : m.Coprime n)
+    (P : ZMod m → Prop) (Q : ZMod n → Prop)
+    [DecidablePred P] [DecidablePred Q]
+    [DecidablePred (fun x : ZMod (m * n) => P (ZMod.cast x) ∧ Q (ZMod.cast x))] :
+    (Finset.univ.filter (fun x : ZMod (m * n) => P (ZMod.cast x) ∧ Q (ZMod.cast x))).card =
+      (Finset.univ.filter P).card * (Finset.univ.filter Q).card := by
+  let e : ZMod (m * n) ≃+* ZMod m × ZMod n := ZMod.chineseRemainder hcop
+  have he1 : ∀ x : ZMod (m * n), (e x).1 = (ZMod.cast x : ZMod m) := fun x => by
+    simp [e, ZMod.chineseRemainder]
+  have he2 : ∀ x : ZMod (m * n), (e x).2 = (ZMod.cast x : ZMod n) := fun x => by
+    simp [e, ZMod.chineseRemainder]
+  rw [← Finset.card_product]
+  refine Finset.card_bij (fun x _ => e x) ?_ ?_ ?_
+  · intro x hx
+    rcases (Finset.mem_filter.mp hx).2 with ⟨hP, hQ⟩
+    exact Finset.mem_product.mpr
+      ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rwa [he1]⟩,
+       Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rwa [he2]⟩⟩
+  · intro x₁ _ x₂ _ h
+    exact e.injective h
+  · intro y hy
+    rcases Finset.mem_product.mp hy with ⟨hy1, hy2⟩
+    refine ⟨e.symm y, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_⟩, e.apply_symm_apply y⟩
+    · rw [← he1, e.apply_symm_apply]
+      exact (Finset.mem_filter.mp hy1).2
+    · rw [← he2, e.apply_symm_apply]
+      exact (Finset.mem_filter.mp hy2).2
+
+private theorem zmod_crt_filter_card_of_eq {N m n : ℕ} [NeZero N] [NeZero m] [NeZero n]
+    (hN : N = m * n) (hcop : m.Coprime n)
+    (P : ZMod m → Prop) (Q : ZMod n → Prop)
+    [DecidablePred P] [DecidablePred Q]
+    [DecidablePred (fun x : ZMod N => P (ZMod.cast x) ∧ Q (ZMod.cast x))] :
+    (Finset.univ.filter (fun x : ZMod N => P (ZMod.cast x) ∧ Q (ZMod.cast x))).card =
+      (Finset.univ.filter P).card * (Finset.univ.filter Q).card := by
+  subst hN
+  exact zmod_crt_filter_card hcop P Q
+
+open Classical in
+/-- **General CRT wheel cardinality theorem**: For any duplicate-free list `ps` of odd
+primes, the simultaneous admissible residue classes `x : ZMod (4 * ps.prod)` satisfying
+`x ≡ 1 (mod 4)` and, for every `b ∈ ps`, `x ≢ 0 (mod b)` and `χ_b(2x - 1) = 1`, have
+exact cardinality `∏_{b ∈ ps} A(b)`. -/
+theorem sieve_wheel_crt_card (ps : List ℕ) [inst : NeZero (4 * ps.prod)]
+    (hprime : ∀ b ∈ ps, b.Prime ∧ Odd b) (hnodup : ps.Nodup) :
+    (Finset.univ.filter (fun x : ZMod (4 * ps.prod) =>
+      (ZMod.cast x : ZMod 4) = 1 ∧
+      ∀ b ∈ ps, ∀ [Fact b.Prime],
+        (ZMod.cast x : ZMod b) ≠ 0 ∧
+        quadraticChar (ZMod b) (2 * (ZMod.cast x : ZMod b) - 1) = 1)).card =
+    (ps.map (fun b => if b % 4 = 3 then (b - 1) / 2 else (b - 3) / 2)).prod := by
+  revert inst hprime hnodup
+  induction ps with
+  | nil =>
+    intro inst _ _
+    have hset :
+        Finset.univ.filter (fun x : ZMod (4 * ([] : List ℕ).prod) =>
+          (ZMod.cast x : ZMod 4) = 1 ∧
+          ∀ b ∈ ([] : List ℕ), ∀ [Fact b.Prime],
+            (ZMod.cast x : ZMod b) ≠ 0 ∧
+            quadraticChar (ZMod b) (2 * (ZMod.cast x : ZMod b) - 1) = 1) =
+        {(1 : ZMod (4 * ([] : List ℕ).prod))} := by
+      ext x
+      rw [Finset.mem_filter, Finset.mem_singleton]
+      simp
+      exact ⟨fun h => h.2, fun h => ⟨Finset.mem_univ x, h⟩⟩
+    rw [hset, Finset.card_singleton]
+    rfl
+  | cons p qs ih =>
+    intro inst hprime hnodup
+    have hp_and : p.Prime ∧ Odd p := hprime p (List.mem_cons_self ..)
+    have hp : p.Prime := hp_and.1
+    have hp_odd : Odd p := hp_and.2
+    have hqs_prime : ∀ b ∈ qs, b.Prime ∧ Odd b :=
+      fun b hb => hprime b (List.mem_cons_of_mem p hb)
+    rcases List.nodup_cons.mp hnodup with ⟨hp_not_mem, hqs_nodup⟩
+    have : Fact p.Prime := ⟨hp⟩
+    have : NeZero p := ⟨hp.ne_zero⟩
+    have hqs_ne0 : qs.prod ≠ 0 :=
+      fun h0 => (hqs_prime 0 (List.prod_eq_zero_iff.mp h0)).1.ne_zero rfl
+    have : NeZero (4 * qs.prod) := ⟨mul_ne_zero (by norm_num) hqs_ne0⟩
+    have hcop2 : p.Coprime 2 := by
+      rw [hp.coprime_iff_not_dvd]
+      intro hdvd
+      have hle : p ≤ 2 := Nat.le_of_dvd (by norm_num) hdvd
+      rcases hp_odd with ⟨k, hk⟩
+      have := hp.two_le
+      omega
+    have hcop4 : p.Coprime 4 := by
+      simpa [show (4 : ℕ) = 2 * 2 by norm_num] using hcop2.mul_right hcop2
+    have hcop_qs : p.Coprime qs.prod :=
+      coprime_list_prod_right fun q hq =>
+        (Nat.coprime_primes hp (hqs_prime q hq).1).mpr (fun heq => hp_not_mem (heq ▸ hq))
+    have hcop : p.Coprime (4 * qs.prod) := hcop4.mul_right hcop_qs
+    have hmul : 4 * (p :: qs).prod = p * (4 * qs.prod) := by
+      rw [List.prod_cons]; ring
+    have hdvd_4qs : 4 * qs.prod ∣ 4 * (p :: qs).prod := ⟨p, by rw [List.prod_cons]; ring⟩
+    have hdvd_4 : 4 ∣ 4 * qs.prod := ⟨qs.prod, rfl⟩
+    have hdvd_mem : ∀ b ∈ qs, b ∣ 4 * qs.prod :=
+      fun b hb => dvd_mul_of_dvd_right (List.dvd_prod hb) 4
+    let P : ZMod p → Prop := fun y => y ≠ 0 ∧ quadraticChar (ZMod p) (2 * y - 1) = 1
+    let Q : ZMod (4 * qs.prod) → Prop := fun z =>
+      (ZMod.cast z : ZMod 4) = 1 ∧
+      ∀ b ∈ qs, ∀ [Fact b.Prime],
+        (ZMod.cast z : ZMod b) ≠ 0 ∧
+        quadraticChar (ZMod b) (2 * (ZMod.cast z : ZMod b) - 1) = 1
+    have hfilt :
+        Finset.univ.filter (fun x : ZMod (4 * (p :: qs).prod) =>
+          (ZMod.cast x : ZMod 4) = 1 ∧
+          ∀ b ∈ p :: qs, ∀ [Fact b.Prime],
+            (ZMod.cast x : ZMod b) ≠ 0 ∧
+            quadraticChar (ZMod b) (2 * (ZMod.cast x : ZMod b) - 1) = 1) =
+        Finset.univ.filter (fun x : ZMod (4 * (p :: qs).prod) =>
+          P (ZMod.cast x) ∧ Q (ZMod.cast x)) := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, P, Q, List.mem_cons]
+      constructor
+      · rintro ⟨hx4, hxall⟩
+        refine ⟨hxall p (Or.inl rfl), ?_, ?_⟩
+        · rw [zmod_cast_cast_of_dvd hdvd_4 hdvd_4qs x]; exact hx4
+        · intro b hb _
+          rw [zmod_cast_cast_of_dvd (hdvd_mem b hb) hdvd_4qs x]
+          exact hxall b (Or.inr hb)
+      · rintro ⟨hxp, hx4, hxqs⟩
+        refine ⟨?_, ?_⟩
+        · rwa [zmod_cast_cast_of_dvd hdvd_4 hdvd_4qs x] at hx4
+        · intro b hb _
+          rcases hb with rfl | hb
+          · exact hxp
+          · have h := hxqs b hb
+            rwa [zmod_cast_cast_of_dvd (hdvd_mem b hb) hdvd_4qs x] at h
+    rw [hfilt, zmod_crt_filter_card_of_eq hmul hcop P Q, List.map_cons, List.prod_cons]
+    congr 1
+    · convert sieve_admissible_card hp_odd
+    · convert ih hqs_prime hqs_nodup
+
+open Classical in
+private theorem sieve_wheel_crt_card_of_eq (ps : List ℕ) {M : ℕ} [NeZero M]
+    (hM : M = 4 * ps.prod)
+    (hprime : ∀ b ∈ ps, b.Prime ∧ Odd b) (hnodup : ps.Nodup) :
+    (Finset.univ.filter (fun x : ZMod M =>
+      (ZMod.cast x : ZMod 4) = 1 ∧
+      ∀ b ∈ ps, ∀ [Fact b.Prime],
+        (ZMod.cast x : ZMod b) ≠ 0 ∧
+        quadraticChar (ZMod b) (2 * (ZMod.cast x : ZMod b) - 1) = 1)).card =
+    (ps.map (fun b => if b % 4 = 3 then (b - 1) / 2 else (b - 3) / 2)).prod := by
+  subst hM
+  exact sieve_wheel_crt_card ps hprime hnodup
+
+open Classical in
+/-- **Proposition 4 (Chinese remainder theorem wheel cardinality)**:
+In `ZMod 401120980260`, the simultaneous admissible residue classes `x` satisfying
+`x ≡ 1 (mod 4)` and, for every odd prime `b ∈ [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]`,
+`x ≢ 0 (mod b)` and `χ_b(2x - 1) = 1`, have exact cardinality `10,135,125`. -/
+theorem first_wheel_crt_card :
+    (Finset.univ.filter (fun x : ZMod 401120980260 =>
+      (ZMod.cast x : ZMod 4) = 1 ∧
+      ∀ b ∈ ([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ),
+        ∀ [Fact b.Prime],
+          (ZMod.cast x : ZMod b) ≠ 0 ∧
+          quadraticChar (ZMod b) (2 * (ZMod.cast x : ZMod b) - 1) = 1)).card =
+    10135125 := by
+  rw [sieve_wheel_crt_card_of_eq [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
+    first_wheel_exact.1.symm ?_ (by decide)]
+  · exact first_wheel_exact.2
+  · intro b hb
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
+    rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact ⟨by norm_num, by decide⟩
 
 /-- Combined Theorem 5: exact Jacobsthal correlation sum `-(2/b)` and exact `b mod 8`
 wheel-admissible cell identities `4 N_{-+}` and `4 N_{++}`. -/

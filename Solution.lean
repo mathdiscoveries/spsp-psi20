@@ -109,6 +109,17 @@ theorem sieve_admissible_and_wheel {b : ℕ} [Fact b.Prime] (hb_odd : Odd b) :
       (fun q => if q % 4 = 3 then (q - 1) / 2 else (q - 3) / 2)).prod = 10135125 :=
   SpspPsi20.sieve_admissible_and_wheel hb_odd
 
+open Classical in
+theorem first_wheel_crt_card :
+    (Finset.univ.filter (fun x : ZMod 401120980260 =>
+      (ZMod.cast x : ZMod 4) = 1 ∧
+      ∀ b ∈ ([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ),
+        ∀ [Fact b.Prime],
+          (ZMod.cast x : ZMod b) ≠ 0 ∧
+          quadraticChar (ZMod b) (2 * (ZMod.cast x : ZMod b) - 1) = 1)).card =
+    10135125 :=
+  SpspPsi20.first_wheel_crt_card
+
 theorem k2_jacobsthal_and_cells {b : ℕ} [Fact b.Prime] (hb_odd : Odd b) :
     ((∑ x : ZMod b, quadraticChar (ZMod b) x * quadraticChar (ZMod b) (2 * x - 1)) =
       -legendreSym b 2) ∧

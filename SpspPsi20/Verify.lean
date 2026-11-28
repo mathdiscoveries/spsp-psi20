@@ -124,4 +124,7 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER
 #print axioms SpspPsi20.k2_strongLiar_share_and_base2_cap
 #print axioms SpspPsi20.first_wheel_exact
 #print axioms SpspPsi20.sieve_admissible_and_wheel
+#print axioms SpspPsi20.zmod_crt_filter_card
+#print axioms SpspPsi20.sieve_wheel_crt_card
+#print axioms SpspPsi20.first_wheel_crt_card
 #print axioms SpspPsi20.k2_jacobsthal_and_cells

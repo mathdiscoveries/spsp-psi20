@@ -4,33 +4,24 @@ version: "v0.4"
 project:
   name: "Two 37-Digit 20-Base Strong Pseudoprimes (psi_20 <= n1 < 2^121), Order Criteria, and Exact Sieve Laws"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization (zero sorry, zero
-    native_decide, standard axioms only) establishing two explicit 37-digit
-    Zhang K2 strong pseudoprimes n1 = 2481162833436289154832260656117034821
-    (121 bits) and n2 = 5959902256870799858089729225626992341 (123 bits) to the
-    first 20 prime bases (2 through 71, defined via Mathlib's Nat.nth
-    Nat.Prime), giving the upper bound psi_20 <= n1 < 2^121 (OEIS A014233).
-    All four prime factors are certified inside the Lean kernel via Pratt
-    certificates backed by Mathlib's lucas_primality, and both witnesses are
-    proved to fail the strong test at the 21st prime 73 while passing Fermat at
-    73. The K2 Fermat and 2-adic order criteria adapt specializations
-    of Gerhard Jaeschke's 1993 results. The companion manuscript also presents
-    the exact strong-liar fraction (1 + 2*4^(-e))/6 and base-2 cap <= 3/16,
-    the exact sieve count A(b), the first-wheel modulus 401,120,980,260 and the
-    product 10,135,125 of the ten local counts (identified with the number of
-    simultaneous admissible classes by the paper's written Chinese remainder
-    theorem argument),
-    the Jacobsthal character sum -(2/b) with exact b mod 8 cell counts, and
-    the K_{a/b} Legendre obstruction. Coverage by this package's Palomar
-    comparison: of the companion paper's 8 main results, 6 are compared in
-    Lean in full (75%; Theorems 1, 2 and 5 and Propositions 3, 4 and 6);
-    Propositions 7 and 8, external sieve computations, are by certificate
-    only; Conjecture 9 is open and not counted. Abstract claims: 6 of 7
-    compared in Lean (86%), 1 by certificate only.
+    Companion paper, verification archive, and prior-work search logs:
+    https://mathdiscoveries.org/results/spsp-psi20.
+    Lean 4 + Mathlib formalization (0 sorry, 0 native_decide, standard axioms)
+    proving two 37-digit Zhang K2 strong pseudoprimes
+    n1 = 2481162833436289154832260656117034821 (121-bit) and
+    n2 = 5959902256870799858089729225626992341 (123-bit) to the first 20
+    primes (failing strong 73, passing Fermat 73; Pratt-certified factors),
+    giving psi_20 <= n1 < 2^121 (OEIS A014233). Also proved: K2 order criteria
+    (adapting Jaeschke 1993), strong-liar share (1+2*4^(-e))/6 and base-2 cap
+    <= 3/16, sieve count A(b) with CRT count 10,135,125 in ZMod 401120980260,
+    Jacobsthal sum -(2/b) and b mod 8 cells, and K_{a/b} Legendre obstruction.
+    Main results: 6 of 8 in pure-kernel Lean 4 (75%, all 6 compared in
+    Palomar: Theorems 1, 2, 5 and Propositions 3, 4, 6; 2 of 8
+    certificate-only, Propositions 7 and 8 external C-sieve searches; 0
+    written-only; Conjecture 9 open and not counted). Abstract claims: 6 of 7
+    in pure-kernel Lean 4 (86%), 1 by certificate only.
     AI research agents built and directed by Tyler B. Hughes generated and
     checked the work. No human mathematician has yet refereed the proof.
-    Companion manuscript and verification archive:
-    https://mathdiscoveries.org/results/spsp-psi20.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -337,17 +328,21 @@ status:
     Lean proves the two explicit witnesses and the upper bound
     unconditionally. It also proves five general results under their stated
     hypotheses. All are proved inside Lean 4 + Mathlib with standard axioms
-    only (100 verified declarations in SpspPsi20, zero sorry, zero
-    native_decide), covering 6 of 8 main claims in the companion manuscript (75%), namely Theorem 1
-    (both 37-digit K2 witnesses n1 and n2, all 4 Pratt primality proofs, all 20
-    prime-base strong tests via Nat.nth Nat.Prime, failure at base 73, Fermat
-    pass at base 73, and psi_20 <= n1 < 2^121), Theorem 2 (K2 Fermat and 2-adic
-    order/level criteria), Proposition 3 (strong-liar share (1 + 2*4^(-e))/6
-    and, for K2 numbers passing base 2, the cap <= 3/16), Proposition 4 (exact sieve count A(b), the
-    first-wheel modulus 401,120,980,260 and the product 10,135,125 of the ten
-    local counts; the paper's written Chinese remainder theorem argument
-    identifies that product with the number of simultaneous admissible
-    classes), Theorem 5 (Jacobsthal sum
+    only (103 verified declarations in SpspPsi20, zero sorry, zero
+    native_decide). Main results: 6 of 8 in pure-kernel Lean 4 (75%, all 6
+    compared in Palomar: Theorems 1, 2, 5 and Propositions 3, 4, 6; 2 of 8
+    certificate-only, Propositions 7 and 8 external C-sieve searches; 0
+    written-only; Conjecture 9 open and not counted). Abstract claims: 6 of 7
+    in pure-kernel Lean 4 (86%), 1 by certificate only. The six compared main
+    results are Theorem 1 (both 37-digit K2 witnesses n1 and n2, all 4 Pratt
+    primality proofs, all 20 prime-base strong tests via Nat.nth Nat.Prime,
+    failure at base 73, Fermat pass at base 73, and psi_20 <= n1 < 2^121),
+    Theorem 2 (K2 Fermat and 2-adic order/level criteria), Proposition 3
+    (strong-liar share (1 + 2*4^(-e))/6 and, for K2 numbers passing base 2, the
+    cap <= 3/16), Proposition 4 (exact sieve count A(b), the first-wheel
+    modulus 401,120,980,260, the local-count product 10,135,125, and the
+    Chinese remainder theorem bijection establishing 10,135,125 simultaneous
+    admissible residue classes in ZMod 401120980260), Theorem 5 (Jacobsthal sum
     -(2/b) and exact b mod 8 cell counts), and Proposition 6 (general K_{a/b}
     2-adic Legendre obstruction, for coprime bases passing the strong test
     on the stated prime product). The remaining 2 claims in the manuscript
@@ -383,15 +378,19 @@ automation:
 
 fidelity:
   divergences: >-
-    The companion manuscript (Draft 4) contains 8 main claims plus 1 open
-    conjecture (Zhang minimality psi_t = psi'_t for t >= 12). This Lean 4
-    package proves 6 of those 8 claims (Theorems 1, 2 and 5 and Propositions
-    3, 4 and 6, including the headline upper bound psi_20 <= n1 < 2^121).
+    Main results: 6 of 8 in pure-kernel Lean 4 (75%, all 6 compared in
+    Palomar: Theorems 1, 2, 5 and Propositions 3, 4, 6; 2 of 8
+    certificate-only, Propositions 7 and 8 external C-sieve searches; 0
+    written-only; Conjecture 9 open and not counted). Abstract claims: 6 of 7
+    in pure-kernel Lean 4 (86%), 1 by certificate only. Proposition 4's
+    Chinese remainder theorem wheel cardinality bijection is formalized in
+    pure-kernel Lean 4 (`first_wheel_crt_card` via `sieve_wheel_crt_card`).
     Proposition 7 of the manuscript reports an exhaustive external C-sieve
     enumeration over the 1,528,961,196,313,242,172 integers p with
     10^36 < p(2p - 1) <= 10^37 that returned exactly n1 and n2, and
     Proposition 8 an external seven-ratio sweep for p > 173 and
-    pq <= psi'_17 (projected 1.493e10 candidates) that found none; those two external searches are not formalized in Lean and are omitted from
+    pq <= psi'_17 (projected 1.493e10 candidates) that found none; those two
+    external searches are not formalized in Lean and are omitted from
     Challenge.lean.
 
 review:
@@ -431,16 +430,25 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Includes p = 3 mod 4 base-2 exclusion and exact 3/16 equality at e = 2."
-    - source: "Proposition 4: Exact odd-prime sieve admissible count A(b), first-wheel modulus 401,120,980,260 and product 10,135,125 of the local counts"
+    - source: "Proposition 4 (local count and wheel products): Exact odd-prime sieve admissible count A(b), first-wheel modulus 401,120,980,260 and product 10,135,125 of the ten local counts"
       lean: "SpspPsi20Challenge.sieve_admissible_and_wheel"
       module: "Challenge"
       status: proved
       note: >-
         Lean proves the local count A(b) over ZMod b for every odd prime b,
         the modulus product 401,120,980,260, and the product of the ten local
-        counts, 10,135,125. The paper's written Chinese remainder theorem
-        argument identifies that product with the number of simultaneous
-        admissible classes.
+        counts, 10,135,125. Paired with first_wheel_crt_card below for the
+        Chinese remainder theorem bijection in ZMod 401120980260.
+    - source: "Proposition 4 (CRT wheel cardinality): Exact simultaneous admissible count 10,135,125 in ZMod 401120980260"
+      lean: "SpspPsi20Challenge.first_wheel_crt_card"
+      module: "Challenge"
+      status: proved
+      note: >-
+        Proved in pure-kernel Lean 4 via iterated ZMod.chineseRemainder
+        (SpspPsi20.sieve_wheel_crt_card), showing that the simultaneous
+        admissible residue classes x in ZMod 401120980260 satisfying
+        x = 1 mod 4 and local admissibility for every odd prime 3 <= b <= 31
+        have exact cardinality 10,135,125.
     - source: "Theorem 5: Exact Jacobsthal sum -(2/b) and exact b mod 8 wheel cell counts 4 N_{-+} and 4 N_{++}"
       lean: "SpspPsi20Challenge.k2_jacobsthal_and_cells"
       module: "Challenge"

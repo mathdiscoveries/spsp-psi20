@@ -36,11 +36,13 @@ Self-contained Lean 4 + Mathlib statements over `ℕ`, `ℤ`, `ℚ`, and `ZMod`
    `strongLiarCount n / φ(n) = (1 + 2 * 4^(-v_2(p - 1))) / 6`, base-2 exclusion when
    `p ≡ 3 (mod 4)`, and the sharp cap `≤ 3/16` (attained at `v_2(p - 1) = 2`) whenever `n`
    passes base `2`.
-4. **Proposition 4 (`sieve_admissible_and_wheel`):** Exact odd-prime sieve admissible count
-   `A(b) = (b - 1)/2` (`b ≡ 3 mod 4`) or `(b - 3)/2` (`b ≡ 1 mod 4`), the modulus product
-   `401,120,980,260`, and the product `10,135,125` of the ten local counts. The paper's
-   written Chinese remainder theorem argument identifies that product with the number of
-   simultaneous admissible classes.
+4. **Proposition 4 (`sieve_admissible_and_wheel`, `first_wheel_crt_card`):** Exact
+   odd-prime sieve admissible count `A(b) = (b - 1)/2` (`b ≡ 3 mod 4`) or `(b - 3)/2`
+   (`b ≡ 1 mod 4`), the modulus product `401,120,980,260`, the product `10,135,125` of
+   the ten local counts, and the Chinese remainder theorem bijection showing that the
+   simultaneous admissible residue classes in `ZMod 401120980260` (satisfying
+   `x ≡ 1 (mod 4)` and all ten odd-prime predicates for `3 ≤ b ≤ 31`) have exact
+   cardinality `10,135,125`.
 5. **Theorem 5 (`k2_jacobsthal_and_cells`):** Exact Jacobsthal character sum
    `∑_{x ∈ ZMod b} χ(x) χ(2x - 1) = -(2/b)` and exact `b mod 8` cell counts `4 N_{-+}` and
    `4 N_{++}`.
@@ -156,10 +158,10 @@ theorem k2_strongLiar_share_and_base2_cap {n p : ℕ} (hk2 : IsK2Number n p) (hp
       (strongLiarCount n : ℚ) / (Nat.totient n : ℚ) = 3 / 16) := by
   sorry
 
-/-- Proposition 4: exact odd-prime admissible residue count `A(b)` together with the
-first-wheel modulus `401,120,980,260` and the product `10,135,125` of the ten local counts
-(the paper's written Chinese remainder theorem argument identifies that product with the
-number of simultaneous admissible classes). -/
+/-- Proposition 4 (local count and wheel products): exact odd-prime admissible residue
+count `A(b)` together with the first-wheel modulus `401,120,980,260` and the product
+`10,135,125` of the ten local counts. See `first_wheel_crt_card` for the Chinese remainder
+theorem cardinality bijection in `ZMod 401120980260`. -/
 theorem sieve_admissible_and_wheel {b : ℕ} [Fact b.Prime] (hb_odd : Odd b) :
     (Finset.univ.filter
       (fun x : ZMod b => x ≠ 0 ∧ quadraticChar (ZMod b) (2 * x - 1) = 1)).card =
@@ -167,6 +169,21 @@ theorem sieve_admissible_and_wheel {b : ℕ} [Fact b.Prime] (hb_odd : Odd b) :
     4 * ([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ).prod = 401120980260 ∧
     (([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ).map
       (fun q => if q % 4 = 3 then (q - 1) / 2 else (q - 3) / 2)).prod = 10135125 := by
+  sorry
+
+open Classical in
+/-- Proposition 4 (Chinese remainder theorem wheel cardinality): in
+`ZMod 401120980260`, the simultaneous admissible residue classes `x` satisfying
+`x ≡ 1 (mod 4)` and, for every odd prime `b ∈ [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]`,
+`x ≢ 0 (mod b)` and `χ_b(2x - 1) = 1`, have exact cardinality `10,135,125`. -/
+theorem first_wheel_crt_card :
+    (Finset.univ.filter (fun x : ZMod 401120980260 =>
+      (ZMod.cast x : ZMod 4) = 1 ∧
+      ∀ b ∈ ([3, 5, 7, 11, 13, 17, 19, 23, 29, 31] : List ℕ),
+        ∀ [Fact b.Prime],
+          (ZMod.cast x : ZMod b) ≠ 0 ∧
+          quadraticChar (ZMod b) (2 * (ZMod.cast x : ZMod b) - 1) = 1)).card =
+    10135125 := by
   sorry
 
 /-- Theorem 5: exact Jacobsthal correlation sum `-(2/b)` and exact `b mod 8`
