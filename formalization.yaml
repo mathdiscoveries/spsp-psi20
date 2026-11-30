@@ -398,8 +398,7 @@ review:
   notes: >-
     Audited by AI review agents for statement fidelity and checked via
     SpspPsi20/Verify.lean (zero sorry, zero native_decide, standard axioms
-    propext, Quot.sound, Classical.choice only). Independent kernel
-    verification is recorded in Palomar's mechanical verification report. No
+    propext, Quot.sound, Classical.choice only). No
     human mathematician has yet refereed the proof.
 
 alignment:
