@@ -6,7 +6,7 @@
     }
   ],
   "title": "Two 37-Digit 20-Base Strong Pseudoprimes (psi_20 <= n1 < 2^121), Order Criteria, and Exact Sieve Laws",
-  "description": "Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/spsp-psi20. Lean 4 + Mathlib formalization (0 sorry, 0 native_decide, standard axioms) proving two 37-digit Zhang K2 strong pseudoprimes n1 = 2481162833436289154832260656117034821 (121-bit) and n2 = 5959902256870799858089729225626992341 (123-bit) to the first 20 primes (failing strong 73, passing Fermat 73; Pratt-certified factors), giving psi_20 <= n1 < 2^121 (OEIS A014233). Also proved: K2 order criteria (adapting Jaeschke 1993), strong-liar share (1+2*4^(-e))/6 and base-2 cap <= 3/16, sieve count A(b) with CRT count 10,135,125 in ZMod 401120980260, Jacobsthal sum -(2/b) and b mod 8 cells, and K_{a/b} Legendre obstruction. Main results: 6 of 8 in pure-kernel Lean 4 (75%, all 6 compared in Palomar: Theorems 1, 2, 5 and Propositions 3, 4, 6; 2 of 8 certificate-only, Propositions 7 and 8 external C-sieve searches; 0 written-only; Conjecture 9 open and not counted). Abstract claims: 6 of 7 in pure-kernel Lean 4 (86%), 1 by certificate only. AI research agents built and directed by Tyler B. Hughes generated and checked the work. No human mathematician has yet refereed the proof.",
+  "description": "Companion paper, verification archive, and prior-work search logs: Lean 4 + Mathlib formalization (0 sorry, 0 native_decide, standard axioms) proving two 37-digit Zhang K2 strong pseudoprimes n1 = 2481162833436289154832260656117034821 (121-bit) and n2 = 5959902256870799858089729225626992341 (123-bit) to the first 20 primes (failing strong 73, passing Fermat 73; Pratt-certified factors), giving psi_20 <= n1 < 2^121 (OEIS A014233). Also proved: K2 order criteria (adapting Jaeschke 1993), strong-liar share (1+2*4^(-e))/6 and base-2 cap <= 3/16, sieve count A(b) with CRT count 10,135,125 in ZMod 401120980260, Jacobsthal sum -(2/b) and b mod 8 cells, and K_{a/b} Legendre obstruction. Main results: 6 of 8 in pure-kernel Lean 4 (75%, all 6 compared in Palomar: Theorems 1, 2, 5 and Propositions 3, 4, 6; 2 of 8 certificate-only, Propositions 7 and 8 external C-sieve searches; 0 written-only; Conjecture 9 open and not counted). Abstract claims: 6 of 7 in pure-kernel Lean 4 (86%), 1 by certificate only. AI-assisted proof and Lean 4 formalization. No human mathematician has yet refereed the proof. Companion page and verification archive: https://mathdiscoveries.org/results/spsp-psi20",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -22,6 +22,11 @@
     "MSC 2020: 11N36"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24673236",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
     {
       "identifier": "https://mathdiscoveries.org/results/spsp-psi20",
       "relation": "isSupplementTo",
@@ -78,5 +83,5 @@
       "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
 }

@@ -33,9 +33,9 @@ sources:
   - title: "Two 37-Digit 20-Base Strong Pseudoprimes: Kernel-Verified Certificates, Order Criteria, and Exact Sieve Laws"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/spsp-psi20"
+    id: "https://doi.org/10.5281/zenodo.24673236"
     type: paper
-    location: "https://mathdiscoveries.org/results/spsp-psi20"
+    location: "https://doi.org/10.5281/zenodo.24673236"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -60,6 +60,7 @@ sources:
       (external C sieve searches) are outside this package. AI research agents
       built and directed by Tyler B. Hughes generated and checked this work.
       No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/spsp-psi20.
   - title: "Every prime has a succinct certificate"
     authors:
       - "Vaughan R. Pratt"
