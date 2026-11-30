@@ -15,8 +15,7 @@ project:
     ZMod 401120980260, Jacobsthal sum -(2/b) and b mod 8 cells, and K_{a/b}
     Legendre obstruction. Main results: 6 of 8 in pure-kernel Lean 4 (75%,
     all 6 compared in Palomar; 2 certificate-only, 0 written-only;
-    Conjecture 9 open). Abstract claims: 6 of 7 (86%). AI research agents
-    built and directed by Tyler B. Hughes generated and checked this work;
+    Conjecture 9 open). Abstract claims: 6 of 7 (86%). AI research agents generated and checked this work;
     no human mathematician has yet refereed the proof. The companion paper
     and verification archive are available at
     https://mathdiscoveries.org/results/spsp-psi20.
