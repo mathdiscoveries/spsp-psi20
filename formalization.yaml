@@ -15,7 +15,7 @@ project:
     ZMod 401120980260, Jacobsthal sum -(2/b) and b mod 8 cells, and K_{a/b}
     Legendre obstruction. Main results: 6 of 8 in pure-kernel Lean 4 (75%,
     all 6 compared in Palomar; 2 certificate-only, 0 written-only;
-    Conjecture 9 open). Abstract claims: 6 of 7 (86%). AI research agents generated and checked this work;
+    Conjecture 9 open). Abstract claims: 6 of 7 (86%). AI systems generated and checked this work;
     no human mathematician has yet refereed the proof. The companion paper
     and verification archive are available at
     https://mathdiscoveries.org/results/spsp-psi20.
@@ -57,7 +57,7 @@ sources:
       Pomerance 1993; Zhang and Tang 2003; Zhang 2007), the Theorem 5 sum and
       pair counts (Aladov 1896; Jacobsthal 1906; the sum also Weng 2021) and the Proposition 6 cases (Jaeschke 1993; Sorenson and Webster
       2017). Propositions 7 and 8
-      (external C sieve searches) are outside this package. AI research agents
+      (external C sieve searches) are outside this package. AI systems
       built and directed by Tyler B. Hughes generated and checked this work.
       No human mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/spsp-psi20.
@@ -359,9 +359,9 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
+      framework: "AI systems built and directed by Tyler B. Hughes"
       tool_setup: >-
-        AI research agents built and directed by Tyler B. Hughes discovered the
+        AI systems built and directed by Tyler B. Hughes discovered the
         two 37-digit witnesses, derived the exact sieve/Jacobsthal identities,
         and built and checked the Lean 4 formalization.
       cost:
@@ -371,7 +371,7 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    Generated and checked by AI research agents built and directed by Tyler B.
+    Generated and checked by AI systems built and directed by Tyler B.
     Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
@@ -461,3 +461,5 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Confirms 0-indexed Nat.nth Nat.Prime convention covers 2..71 for k = 20 and fails at 73."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Vaughan R. Pratt, Gerhard Jaeschke, Daniel Bleichenbacher, and Zhenxiang Zhang and cited authors in sources."
